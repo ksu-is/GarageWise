@@ -25,9 +25,9 @@ project's requirements.
 ## Project Roadmap
 
 ### Phase 1: Planning and Research
-- [ ] Finalize project features and requirements
-- [ ] Research existing Python projects on GitHub
-- [ ] Decide which libraries and tools to use
+- [x] Finalize project features and requirements
+- [x] Research existing Python projects on GitHub
+- [x] Decide which libraries and tools to use
 
 ### Phase 2: Initial Development
 - [ ] Set up Python and Flask
