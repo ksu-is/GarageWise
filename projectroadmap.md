@@ -30,7 +30,7 @@ project's requirements.
 - [x] Decide which libraries and tools to use
 
 ### Phase 2: Initial Development
-- [ ] Set up Python and Flask
+- [x] Set up Python and Flask
 - [ ] Create the SQLite database
 - [ ] Build the main dashboard
 - [ ] Add vehicle profiles year make model etc
