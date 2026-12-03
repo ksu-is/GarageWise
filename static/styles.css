@@ -1,0 +1,28 @@
+:root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d2733; background: #f5f7fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { width: min(1024px, calc(100% - 36px)); margin: 0 auto; }
+.topbar { background: #fff; border-bottom: 1px solid #e1e7ef; }
+.nav, nav { display: flex; align-items: center; }
+.nav { justify-content: space-between; min-height: 75px; }
+nav { gap: 25px; font-size: 14px; color: #596778; }
+.brand { display: inline-flex; gap: 10px; align-items: center; font-size: 21px; font-weight: 750; }
+.brand-icon { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 10px; background: #2563eb; color: #fff; font-size: 18px; }
+.hero { padding: 62px 0 35px; }
+.small-hero { padding-bottom: 15px; }
+.eyebrow { color: #2563eb; text-transform: uppercase; letter-spacing: .13em; font-size: 12px; font-weight: 750; }
+h1 { max-width: 700px; margin: 13px 0 15px; font-size: clamp(31px, 5vw, 48px); line-height: 1.13; letter-spacing: -.035em; }
+.lead { max-width: 650px; font-size: 17px; color: #64748b; line-height: 1.7; }
+.status { display: inline-block; padding: 7px 11px; margin-top: 10px; border-radius: 7px; background: #e6f6ee; color: #16603a; font-size: 13px; font-weight: 650; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px; }
+.stat, .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 6px 20px rgba(17,24,39,.025); }
+.stat { padding: 25px; display: flex; flex-direction: column; }
+.stat span { font-size: 14px; color: #627081; }
+.stat strong { font-size: 32px; margin-top: 13px; }
+.stat small { font-size: 12px; margin-top: 5px; color: #8290a0; }
+.panel { padding: 25px; line-height: 1.7; color: #526170; }
+.panel h2 { margin-top: 0; color: #1d2733; }
+.footer { color: #8b97a6; font-size: 12px; padding: 34px 0 22px; }
+@media (max-width: 680px) { .stats { grid-template-columns: 1fr; } .hero { padding-top: 35px; } nav { gap: 14px; } }
