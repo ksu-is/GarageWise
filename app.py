@@ -1,4 +1,4 @@
-"""GarageWise"""
+"""GarageWise: a Flask application for vehicle maintenance tracking."""
 
 from pathlib import Path
 
@@ -8,6 +8,7 @@ import database
 
 app = Flask(__name__)
 
+# Store local data outside tracked source files, inside the instance folder.
 Path(app.instance_path).mkdir(parents=True, exist_ok=True)
 app.config["DATABASE"] = str(Path(app.instance_path) / "garagewise.sqlite")
 database.init_app(app)
@@ -15,7 +16,6 @@ database.init_app(app)
 
 @app.get("/")
 def dashboard():
-    """starter dashboard"""
     """Display real totals from the SQLite database."""
     db = database.get_db()
     vehicle_count = db.execute("SELECT COUNT(*) FROM vehicles").fetchone()[0]
@@ -34,14 +34,16 @@ def dashboard():
 
 @app.get("/about")
 def about():
+    """Describe the features we plan to build."""
     return render_template("about.html")
 
 
 @app.get("/health")
 def health():
-    """status check"""
+    """Return a simple health check so we can confirm Flask is working."""
     return jsonify(status="ok", application="GarageWise")
 
 
 if __name__ == "__main__":
+    # Development server for local testing only, not production.
     app.run(debug=True)
