@@ -11,9 +11,9 @@ Track implemented features, then check each commit milestone after personally ru
 ## Sprint 2 — Application development
 - [x] Set up Flask application and starter dashboard (commit 1)
 - [x] Create SQLite tables and persistent data connection (commit 2)
-- [ ] Create, view, edit and delete vehicle profiles (commit 3; code prepared, verify and push)
-- [ ] Add service logging with dates, mileage, parts, labor and notes (commit 4; code prepared, verify and push)
-- [ ] Create customizable mileage/time reminders and due-status logic (commit 5; code prepared, verify and push)
+- [x] Create, view, edit and delete vehicle profiles (commit 3; code prepared, verify and push)
+- [x] Add service logging with dates, mileage, parts, labor and notes (commit 4; code prepared, verify and push)
+- [x] Create customizable mileage/time reminders and due-status logic (commit 5; code prepared, verify and push)
 - [ ] Add spending breakdowns, monthly chart, CSV export and tests (commit 6; code prepared, verify and push)
 - [ ] Make responsive navigation, form validation and clearer empty states (code prepared; verify locally)
 
