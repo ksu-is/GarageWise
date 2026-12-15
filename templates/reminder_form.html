@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{% if editing %}Edit Reminder{% else %}Add Reminder{% endif %} | GarageWise{% endblock %}
+{% block content %}
+<a class="backlink" href="{{ url_for('reminders.list_reminders') }}">← All reminders</a>
+<div class="page-heading"><div><span class="eyebrow">MAINTENANCE SCHEDULE / {{ vehicle.make | upper }}</span><h1>{% if editing %}Edit service reminder{% else %}Create a reminder{% endif %}<span class="accent-dot">.</span></h1><p>{{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }} · {{ '{:,}'.format(vehicle.mileage) }} mi</p></div></div>
+<section class="surface form-surface"><form method="post" novalidate><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="form-grid">
+<div class="field full"><label for="service_type">Service type <span>*</span></label><input id="service_type" name="service_type" list="service-types" maxlength="100" required placeholder="Oil change" value="{{ schedule.service_type or '' }}"><small>Use the same name when logging the completed service so the schedule resets automatically.</small></div>
+<div class="field"><label for="interval_miles">Repeat every (miles)</label><input type="number" id="interval_miles" name="interval_miles" min="1" max="1000000" placeholder="e.g. 5000" value="{{ schedule.interval_miles or '' }}"></div>
+<div class="field"><label for="interval_days">Repeat every (days)</label><input type="number" id="interval_days" name="interval_days" min="1" max="36500" placeholder="e.g. 180" value="{{ schedule.interval_days or '' }}"></div>
+</div><div class="form-section-heading"><h3>Last completed service (optional)</h3><p>Set a starting point, or log a service with the same name. Without a baseline, a due date cannot be calculated.</p></div><div class="form-grid">
+<div class="field"><label for="baseline_mileage">Last service at (miles)</label><input type="number" id="baseline_mileage" name="baseline_mileage" min="0" max="5000000" placeholder="e.g. 120000" value="{{ schedule.baseline_mileage if schedule.baseline_mileage is not none else '' }}"></div>
+<div class="field"><label for="baseline_date">Last service date</label><input type="date" id="baseline_date" name="baseline_date" max="{{ today }}" value="{{ schedule.baseline_date or '' }}"></div>
+</div><div class="form-actions"><a class="button ghost" href="{{ url_for('reminders.list_reminders') }}">Cancel</a><button type="submit" class="button primary">{% if editing %}Save reminder{% else %}Create reminder{% endif %}</button></div></form></section>
+{% endblock %}
