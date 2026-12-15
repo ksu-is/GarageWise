@@ -17,12 +17,13 @@
         <a class="{% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span class="nav-glyph">▦</span> Dashboard</a>
         <a class="{% if request.blueprint == 'vehicles' %}active{% endif %}" href="{{ url_for('vehicles.list_vehicles') }}"><span class="nav-glyph">▰</span> My vehicles</a>
         <a class="{% if request.blueprint == 'reminders' %}active{% endif %}" href="{{ url_for('reminders.list_reminders') }}"><span class="nav-glyph">◷</span> Reminders</a>
+        <a class="{% if request.endpoint == 'reports.expenses' %}active{% endif %}" href="{{ url_for('reports.expenses') }}"><span class="nav-glyph">▥</span> Expenses</a>
       </nav>
       <div class="side-bottom"><div class="side-note"><span class="note-icon">✧</span><strong>Stay one step ahead.</strong><p>Track every service. Know what's coming next.</p></div><a class="side-about" href="{{ url_for('about') }}">About GarageWise <span>↗</span></a></div>
     </aside>
     <div class="main-area">
       <header class="topbar"><a href="{{ url_for('dashboard') }}" class="mobile-logo">Garage<span>Wise</span></a><span class="topbar-caption">YOUR GARAGE, ORGANIZED.</span><a class="top-cta" href="{{ url_for('vehicles.new_vehicle') }}">+ Add vehicle</a></header>
-      <nav class="mobile-nav" aria-label="Mobile navigation"><a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('vehicles.list_vehicles') }}">Vehicles</a><a href="{{ url_for('reminders.list_reminders') }}">Reminders</a></nav>
+      <nav class="mobile-nav" aria-label="Mobile navigation"><a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('vehicles.list_vehicles') }}">Vehicles</a><a href="{{ url_for('reminders.list_reminders') }}">Reminders</a><a href="{{ url_for('reports.expenses') }}">Expenses</a></nav>
       <main id="main-content" class="content">
         {% with messages = get_flashed_messages(with_categories=true) %}
           {% if messages %}<div class="flash-list" role="status">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}

@@ -60,9 +60,11 @@ def create_app(test_config=None):
     from vehicles import bp as vehicles_bp
     from services import bp as services_bp
     from reminders import bp as reminders_bp
+    from reports import bp as reports_bp
     app.register_blueprint(vehicles_bp)
     app.register_blueprint(services_bp)
     app.register_blueprint(reminders_bp)
+    app.register_blueprint(reports_bp)
 
     @app.get("/")
     def dashboard():

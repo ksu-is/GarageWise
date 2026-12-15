@@ -19,7 +19,7 @@
     {% else %}<div class="empty-state compact"><div class="empty-symbol">◷</div><h3>No reminders yet</h3><p>Open a vehicle and set service intervals to see when work is due.</p></div>{% endif %}
   </section>
 </div>
-<section class="surface recent-surface"><div class="section-head"><div><span class="section-overline">ACTIVITY</span><h2>Recent maintenance</h2></div><span class="section-overline">SERVICE HISTORY</span></div>
+<section class="surface recent-surface"><div class="section-head"><div><span class="section-overline">ACTIVITY</span><h2>Recent maintenance</h2></div><a class="text-link" href="{{ url_for('reports.export_services') }}">Export CSV ↗</a></div>
   {% if recent %}<div class="table-scroller"><table><thead><tr><th>Service</th><th>Vehicle</th><th>Date</th><th>Cost</th></tr></thead><tbody>{% for s in recent %}<tr><td><span class="table-strong">{{ s.service_type }}</span></td><td>{{ s.year }} {{ s.make }} {{ s.model }}</td><td>{{ s.service_date }}</td><td class="table-strong">{{ s.cost_cents | money }}</td></tr>{% endfor %}</tbody></table></div>
   {% else %}<div class="empty-inline">No services recorded yet. Add a vehicle, then log its first repair or maintenance visit.</div>{% endif %}
 </section>
