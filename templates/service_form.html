@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{% if editing %}Edit Service{% else %}Log Maintenance{% endif %} | GarageWise{% endblock %}
+{% block content %}
+<a class="backlink" href="{{ url_for('vehicles.vehicle_detail', vehicle_id=vehicle.id) }}">← Back to {{ vehicle.make }} {{ vehicle.model }}</a>
+<div class="page-heading"><div><span class="eyebrow">SERVICE HISTORY / {{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }}</span><h1>{% if editing %}Edit maintenance{% else %}Log maintenance{% endif %}<span class="accent-dot">.</span></h1><p>Keep a permanent record of every service and repair.</p></div></div>
+<section class="surface form-surface"><form method="post" novalidate><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="form-grid">
+<div class="field full"><label for="service_type">Service or repair <span>*</span></label><input type="text" id="service_type" name="service_type" list="service-types" required maxlength="100" placeholder="Oil change, brake service, etc." value="{{ service.service_type or '' }}"></div>
+<div class="field"><label for="service_date">Service date <span>*</span></label><input type="date" id="service_date" name="service_date" max="{{ today }}" required value="{{ service.service_date or today }}"></div>
+<div class="field"><label for="mileage">Odometer at service (mi) <span>*</span></label><input type="number" id="mileage" name="mileage" min="0" max="5000000" required value="{{ service.mileage if service.mileage is not none else '' }}"></div>
+<div class="field"><label for="parts_cost">Parts cost ($)</label><input type="number" id="parts_cost" name="parts_cost" min="0" max="1000000" step="0.01" value="{{ service.parts_cost or '0.00' }}"></div>
+<div class="field"><label for="labor_cost">Labor cost ($)</label><input type="number" id="labor_cost" name="labor_cost" min="0" max="1000000" step="0.01" value="{{ service.labor_cost or '0.00' }}"></div>
+<div class="field full"><label for="notes">Notes (optional)</label><textarea id="notes" name="notes" rows="4" maxlength="1000" placeholder="Parts used, shop name, symptoms, next steps...">{{ service.notes or '' }}</textarea></div>
+</div><p class="form-hint">If service mileage is higher than the vehicle's current odometer, GarageWise updates the vehicle mileage automatically.</p><div class="form-actions"><a class="button ghost" href="{{ url_for('vehicles.vehicle_detail', vehicle_id=vehicle.id) }}">Cancel</a><button class="button primary" type="submit">{% if editing %}Save changes{% else %}Save service record{% endif %}</button></div></form></section>
+{% endblock %}
