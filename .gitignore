@@ -1,11 +1,14 @@
-# Python local environments and caches
+# Local Python environment
 .venv/
 venv/
 __pycache__/
 *.py[cod]
-# Local settings and private files
-.env
+.pytest_cache/
+# Personal garage records and persistent Flask secret stay local
 instance/
-# Editor files
+.env
+# Editor / operating system
 .vscode/
 .idea/
+.DS_Store
+Thumbs.db

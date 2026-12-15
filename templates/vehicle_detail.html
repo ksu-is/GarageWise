@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}{{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }} | GarageWise{% endblock %}
+{% block content %}
+<a class="backlink" href="{{ url_for('vehicles.list_vehicles') }}">← All vehicles</a>
+<div class="page-heading"><div><span class="eyebrow">VEHICLE PROFILE</span><h1>{{ vehicle.year }} {{ vehicle.make }} <em>{{ vehicle.model }}</em></h1><p>{{ '{:,}'.format(vehicle.mileage) }} miles on the odometer</p></div><a class="button ghost" href="{{ url_for('vehicles.edit_vehicle', vehicle_id=vehicle.id) }}">Edit vehicle</a></div>
+<div class="stats-grid small-stats"><div class="metric"><div class="metric-header"><span>Odometer</span></div><strong>{{ '{:,}'.format(vehicle.mileage) }}</strong><small>Miles</small></div><div class="metric"><div class="metric-header"><span>Services logged</span></div><strong>{{ totals.count }}</strong><small>Ready for next milestone</small></div><div class="metric"><div class="metric-header"><span>Spending</span></div><strong>{{ totals.cost | money }}</strong><small>To be tracked next</small></div></div>
+<section class="surface"><div class="empty-state compact"><h2>Vehicle profile saved!</h2><p>Next up: logging repairs and maintenance for this vehicle.</p></div></section>
+<section class="delete-zone"><form method="post" action="{{ url_for('vehicles.delete_vehicle', vehicle_id=vehicle.id) }}" onsubmit="return confirm('Permanently delete this vehicle?');"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="danger-link">Delete vehicle</button></form></section>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} | GarageWise{% endblock %}
+{% block content %}
+<section class="surface error-box"><div class="empty-symbol">!</div><h1>{{ title }}</h1><p>{{ message }}</p><a class="button primary" href="{{ url_for('dashboard') }}">Return to dashboard</a></section>
+{% endblock %}

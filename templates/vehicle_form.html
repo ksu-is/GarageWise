@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{% if editing %}Edit Vehicle{% else %}Add Vehicle{% endif %} | GarageWise{% endblock %}
+{% block content %}
+<a class="backlink" href="{% if editing %}{{ url_for('vehicles.vehicle_detail', vehicle_id=vehicle_id) }}{% else %}{{ url_for('vehicles.list_vehicles') }}{% endif %}">← Back to vehicles</a>
+<div class="page-heading"><div><span class="eyebrow">VEHICLE PROFILE</span><h1>{% if editing %}Edit vehicle{% else %}Add a vehicle{% endif %}<span class="accent-dot">.</span></h1><p>Enter the basic details to keep maintenance organized.</p></div></div>
+<section class="surface form-surface"><form method="post" novalidate><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="form-grid">
+<div class="field"><label for="year">Model year <span>*</span></label><input id="year" name="year" type="number" min="1886" max="2100" placeholder="e.g. 1987" required value="{{ vehicle.year or '' }}"></div>
+<div class="field"><label for="make">Make <span>*</span></label><input id="make" name="make" maxlength="70" placeholder="e.g. Porsche" required value="{{ vehicle.make or '' }}"></div>
+<div class="field"><label for="model">Model <span>*</span></label><input id="model" name="model" maxlength="70" placeholder="e.g. 944" required value="{{ vehicle.model or '' }}"></div>
+<div class="field"><label for="mileage">Current odometer (miles) <span>*</span></label><input id="mileage" name="mileage" type="number" min="0" max="5000000" placeholder="e.g. 120000" required value="{{ vehicle.mileage if vehicle.mileage is not none else '' }}"></div>
+</div><div class="form-actions"><a class="button ghost" href="{{ url_for('vehicles.list_vehicles') }}">Cancel</a><button class="button primary" type="submit">{% if editing %}Save changes{% else %}Add vehicle{% endif %}</button></div></form></section>
+{% endblock %}

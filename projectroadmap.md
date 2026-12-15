@@ -1,54 +1,33 @@
+# GarageWise Project Roadmap
 
-## Existing Python Code Research
+Track implemented features, then check each commit milestone after personally running and pushing it.
 
-### Project: Vehicle Maintenance Tracker
-Source: https://github.com/brthurr/vehicle-maintenance
+## Sprint 1 — Planning and research
+- [x] Define project goals and features
+- [x] Research a similar vehicle-maintenance Python codebase
+- [x] Choose Python, Flask and SQLite
+- [x] Create README and project roadmap
 
-This existing Python project is similar to GarageWise.
-It uses Flask to create a web application and SQLite
-to store vehicle information.
+## Sprint 2 — Application development
+- [x] Set up Flask application and starter dashboard (commit 1)
+- [x] Create SQLite tables and persistent data connection (commit 2)
+- [ ] Create, view, edit and delete vehicle profiles (commit 3; code prepared, verify and push)
+- [ ] Add service logging with dates, mileage, parts, labor and notes (commit 4; code prepared, verify and push)
+- [ ] Create customizable mileage/time reminders and due-status logic (commit 5; code prepared, verify and push)
+- [ ] Add spending breakdowns, monthly chart, CSV export and tests (commit 6; code prepared, verify and push)
+- [ ] Make responsive navigation, form validation and clearer empty states (code prepared; verify locally)
 
-The application includes maintenance history,
-service reminders, and expense tracking.
+## Sprint 3 — Testing and presentation
+- [ ] Install dependencies and run the app on my Windows computer
+- [ ] Check functionality in browser on my computer
+- [ ] Run full automated test suite locally
+- [ ] Verify each milestone has its own meaningful GitHub commit and push
+- [ ] Add project screenshots to final presentation
+- [ ] Prepare demonstration and submit repository link
 
-The database.py file demonstrates how to organize
-vehicle and service records, while app.py shows
-how Flask handles application requests.
-
-We could use this project as a reference when
-developing GarageWise's database and maintenance
-tracking features. We plan to develop our own
-interface and adapt the functionality to our
-project's requirements.
-
-
-## Project Roadmap
-
-### Phase 1: Planning and Research
-- [x] Finalize project features and requirements
-- [x] Research existing Python projects on GitHub
-- [x] Decide which libraries and tools to use
-
-### Phase 2: Initial Development
-- [x] Set up Python and Flask
-- [ ] Create the SQLite database
-- [ ] Build the main dashboard
-- [ ] Add vehicle profiles year make model etc
-
-### Phase 3: Core Features
-- [ ] Maintenance and repair logging
-- [ ] Maintenance history for each vehicle
-- [ ] Maintenance reminders
-- [ ] Expense tracking
-
-### Phase 4: Testing and Improvements
-- [ ] Test all application features
-- [ ] Fix bugs and improve the user interface
-- [ ] Add optional features if time permits
-- [ ] Update project documentation
-
-### Phase 5: Completion
-- [ ] Conduct final testing
-- [ ] Prepare project demonstration
-- [ ] Make final GitHub commits
-- [ ] Submit completed project
+## Future enhancements (not part of current version)
+- [ ] VIN decoder using NHTSA API
+- [ ] Service receipt uploads
+- [ ] Email/push reminders (requires separate notification service)
+- [ ] Account authentication for hosted multiuser version
+- [ ] Fuel economy tracking

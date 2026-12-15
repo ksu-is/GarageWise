@@ -1,19 +1,6 @@
 {% extends 'base.html' %}
 {% block title %}About | GarageWise{% endblock %}
 {% block content %}
-<section class="hero small-hero">
-  <p class="eyebrow">ABOUT THE PROJECT</p>
-  <h1>A simpler way to track car maintenance.</h1>
-  <p class="lead">GarageWise is a student-built Python web application powered by Flask and SQLite.</p>
-</section>
-<section class="panel">
-  <h2>Planned features</h2>
-  <ul>
-    <li>Store multiple vehicles and their mileage.</li>
-    <li>Record completed maintenance and repairs.</li>
-    <li>See when future maintenance is due.</li>
-    <li>Track parts and labor expenses.</li>
-  </ul>
-  <p><strong>Current status:</strong> The SQLite database stores vehicles and maintenance records, and the dashboard reads totals from it. The vehicle registration form is our next feature.</p>
-</section>
+<div class="page-heading"><div><span class="eyebrow">ABOUT THE PROJECT</span><h1>Your garage, <em>organized.</em></h1><p>One place for maintenance records, service reminders and repair costs.</p></div></div>
+<section class="surface form-surface"><span class="section-overline">WHY GARAGEWISE?</span><h2>Stay organized. Keep your car running.</h2><p>GarageWise is a student-built, local-first Python application that tracks multiple vehicles, their maintenance histories, service intervals, and repair expenses without requiring an online account.</p><div class="about-features"><div><strong>01 · Vehicle profiles</strong><p>Add, edit, and track vehicles and odometer readings.</p></div><div><strong>02 · Service history</strong><p>Record work completed, dates, mileage, notes and costs.</p></div><div><strong>03 · Smart reminders</strong><p>See upcoming maintenance based on your intervals and latest matching service.</p></div><div><strong>04 · Cost insights</strong><p>Review spending by vehicle, category and month. Export a CSV when needed.</p></div></div><p class="disclaimer">This is a locally hosted class project, not a commercial service. Maintenance reminders are informational and do not replace manufacturer advice or professional inspection. Data is stored in <code>instance/garagewise.sqlite</code> on the computer running GarageWise.</p></section>
 {% endblock %}

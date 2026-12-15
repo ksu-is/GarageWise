@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}My Vehicles | GarageWise{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">YOUR GARAGE</span><h1>My vehicles<span class="accent-dot">.</span></h1><p>Manage your vehicles, mileage and service history.</p></div><a class="button primary" href="{{ url_for('vehicles.new_vehicle') }}">+ Add vehicle</a></div>
+{% if vehicles %}<div class="vehicle-grid">{% for v in vehicles %}<a class="vehicle-card" href="{{ url_for('vehicles.vehicle_detail', vehicle_id=v.id) }}"><div class="vehicle-card-top"><span class="vehicle-large-icon">{{ v.make[0] | upper }}</span><span class="small-link">VIEW DETAILS →</span></div><div class="vehicle-card-name"><span>{{ v.year }} · {{ v.make }}</span><h2>{{ v.model }}</h2></div><div class="vehicle-card-meta"><div><small>ODOMETER</small><strong>{{ '{:,}'.format(v.mileage) }} <small>mi</small></strong></div><div><small>SERVICES</small><strong>{{ v.service_count }}</strong></div><div><small>SPENT</small><strong>{{ v.total_cost | money }}</strong></div></div></a>{% endfor %}</div>
+{% else %}<section class="surface"><div class="empty-state"><div class="empty-symbol">▰</div><h2>No vehicles added yet</h2><p>Start by registering your first car, truck or motorcycle.</p><a class="button primary" href="{{ url_for('vehicles.new_vehicle') }}">Add a vehicle</a></div></section>{% endif %}
+{% endblock %}
